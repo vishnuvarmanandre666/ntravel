@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# 66 MB source clip; the site uses the compressed ocean-720/1080 copies
+public/video/ocean.mp4

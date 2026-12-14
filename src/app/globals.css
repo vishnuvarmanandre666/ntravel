@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* Lagoon at sunset: deep sea ink, turquoise water, warm sand and coral light. */
+@theme {
+  --color-night: #03141f;
+  --color-deep: #072737;
+  --color-lagoon: #0b6e7f;
+  --color-aqua: #2fd6c8;
+  --color-sun: #ffb066;
+  --color-sand: #ffe3bd;
+  --color-coral: #ff7b5c;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-night);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  overflow-x: clip;
+}
+
+/* slow drifting light behind every section */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmax 34vmax at 12% 18%, rgb(47 214 200 / 0.17), transparent 70%),
+    radial-gradient(38vmax 38vmax at 88% 42%, rgb(255 123 92 / 0.13), transparent 70%),
+    radial-gradient(46vmax 36vmax at 30% 88%, rgb(11 110 127 / 0.35), transparent 70%);
+  animation: aurora 24s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  to {
+    transform: translate3d(5vmax, -4vmax, 0) scale(1.08);
+  }
+}
+
+/* fine film grain, so flat colour never looks flat */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html {
+  scrollbar-color: var(--color-lagoon) var(--color-night);
+}
+
+/* sunset lettering; children too, because SplitText wraps each letter */
+.text-sunset,
+.text-sunset * {
+  background-image: linear-gradient(180deg, var(--color-sand) 15%, var(--color-sun) 55%, var(--color-coral) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sand);
+  outline-offset: 3px;
+}
+
+@utility shell {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+@utility glass {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, rgb(20 70 88 / 0.62), rgb(5 30 44 / 0.5)) padding-box,
+    linear-gradient(135deg, rgb(47 214 200 / 0.55), rgb(255 255 255 / 0.1) 45%, rgb(255 123 92 / 0.5)) border-box;
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 30px 60px -35px rgb(0 0 0 / 0.8);
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-aqua);
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 2.25rem;
+    height: 2px;
+    margin-right: 0.75rem;
+    vertical-align: middle;
+    background: linear-gradient(90deg, var(--color-aqua), var(--color-coral));
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s, border-color 0.25s;
+  cursor: pointer;
+}
+
+@utility btn-sun {
+  background: linear-gradient(115deg, var(--color-sand), var(--color-sun) 40%, var(--color-coral));
+  color: #2a0f06;
+  box-shadow: 0 12px 30px -14px rgb(255 123 92 / 0.9);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px rgb(255 123 92 / 0.9);
+  }
+}
+
+@utility btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(10px);
+  &:hover {
+    border-color: var(--color-aqua);
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3.1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(2 18 28 / 0.6);
+  padding: 0.75rem 1rem;
+  color: #fff;
+  color-scheme: dark;
+  &:focus {
+    border-color: var(--color-aqua);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(47 214 200 / 0.25);
+  }
+  &[aria-invalid="true"] {
+    border-color: #ff9a8a;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+/* keep descenders visible inside SplitText line masks */
+.split-line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
